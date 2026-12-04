@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0;background:#06101c"><canvas id=c width=640 height=640></canvas>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const q=new URLSearchParams(location.search);const url=q.get('u'),view=q.get('v')||'whole';
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(640,640,false);r.setClearColor(0x06101c);r.toneMapping=THREE.ACESFilmicToneMapping;
+const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0x9fd8ff,0x1a2a20,1.0));const d=new THREE.DirectionalLight(0xfff0dd,3.2);d.position.set(4,1.6,3);s.add(d);
+const k=new KTX2Loader().setTranscoderPath('./three/examples/jsm/libs/basis/').detectSupport(r);
+const l=new GLTFLoader().setKTX2Loader(k).setMeshoptDecoder(MeshoptDecoder);
+l.load(url,g=>{s.add(g.scene);const cam=new THREE.PerspectiveCamera(35,1,.02,100);
+const P={whole:[[3.6,2.2,4.6],[0.05,1.7,0.9]],trunk:[[1.5,0.9,1.9],[0.15,0.7,0.1]],canopy:[[1.4,2.7,2.2],[0.1,2.5,0.5]]}[view];
+cam.position.set(...P[0]);cam.lookAt(...P[1]);let n=0;(function f(){r.render(s,cam);if(++n<6)requestAnimationFrame(f);else document.title='done'})();},undefined,e=>{document.title='err '+e});
+</script></body></html>

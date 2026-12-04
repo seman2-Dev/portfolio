@@ -1,0 +1,22 @@
+<!doctype html><html><body style="margin:0;background:transparent"><canvas id=c width=2048 height=1024></canvas>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const url=new URLSearchParams(location.search).get('u');
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true,premultipliedAlpha:false});r.setSize(2048,1024,false);r.setClearColor(0x000000,0);r.autoClear=false;
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NoToneMapping;
+const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xdfeaff,0x6a7a62,1.7));
+const k=new KTX2Loader().setTranscoderPath('./three/examples/jsm/libs/basis/').detectSupport(r);
+const L=new GLTFLoader().setKTX2Loader(k).setMeshoptDecoder(MeshoptDecoder);
+L.load(url,g=>{s.add(g.scene);const bb=new THREE.Box3().setFromObject(g.scene);const sp=bb.getBoundingSphere(new THREE.Sphere());const R=sp.radius;
+const cam=new THREE.OrthographicCamera(-R,R,R,-R,.1,R*4);const hl=new THREE.DirectionalLight(0xfff2e0,2.0);s.add(hl);s.add(hl.target);
+const CELL=512;r.clear();
+for(let i=0;i<8;i++){const az=i*Math.PI/4,el=0.14;const dir=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
+ cam.position.copy(sp.center).addScaledVector(dir,R*2);cam.lookAt(sp.center);cam.updateMatrixWorld();
+ hl.position.copy(cam.position).add(new THREE.Vector3(-1,2,0.5).multiplyScalar(R*0.5));hl.target.position.copy(sp.center);
+ const col=i%4,row=(i/4)|0;r.setViewport(col*CELL,(1-row)*CELL,CELL,CELL);r.setScissor(col*CELL,(1-row)*CELL,CELL,CELL);r.setScissorTest(true);r.clearDepth();r.render(s,cam);}
+window.__meta={center:sp.center.toArray(),radius:R,cell:CELL,views:8,elev:0.14};document.title='done';},undefined,e=>{document.title='err '+e});
+</script></body></html>
