@@ -4,7 +4,7 @@ import type { ProjectPreview as Kind } from "@/types";
  * Generated artwork for each project (used when no real screenshot is configured).
  * Pure SVG: no assets to load, scales to any card, subtly animates on parent `group` hover.
  */
-const G = "#39ff88", C = "#00d9ff", V = "#9b5cff", L = "#263348", S = "#101827", B = "#0a1020";
+const G = "var(--color-neon, #39ff88)", C = "var(--color-cyan, #00d9ff)", V = "var(--color-violet, #9b5cff)", L = "var(--color-line, #263348)", S = "var(--color-surface, #101827)", B = "var(--color-bg2, #0a1020)";
 
 function Frame({ children, label }: { children: React.ReactNode; label: string }) {
   return (
@@ -20,7 +20,7 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
   );
 }
 
-export function ProjectPreview({ kind, title }: { kind: Kind | "terminal"; title: string }) {
+export function ProjectPreview({ kind, title }: { kind: Kind; title: string }) {
   const label = `${title} — illustrative preview`;
   switch (kind) {
     case "portfolio":
