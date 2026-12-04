@@ -10,7 +10,7 @@ export interface Skill {
 }
 
 export type ProjectCategory = "Frontend" | "Full-Stack" | "Cybersecurity" | "Experimental";
-export type ProjectPreview = "portfolio" | "soc" | "api" | "lab" | "scene" | "research" | "demo" | "experiment";
+export type ProjectPreview = "portfolio" | "soc" | "terminal" | "scene" | "api";
 
 export interface Project {
   slug: string;
@@ -22,10 +22,12 @@ export interface Project {
   preview: ProjectPreview;
   stack: string[];
   features: string[];
-  image?: string; // optional real screenshot in /public/images
+  image?: string; // optional real screenshot in /public
   liveUrl?: string;
   repoUrl?: string;
   featured?: boolean;
+  /** Limit the project to specific personas; omitted means it can appear in both. */
+  showIn?: ("developer" | "opensource" | "security")[];
 }
 
 export type JourneyStatus = "completed" | "learning" | "planned";
@@ -43,7 +45,7 @@ export interface SocialLink {
   label: string;
   /** Leave empty to hide the link. */
   href: string;
-  icon: "github" | "linkedin" | "discord" | "mail" | "globe";
+  icon: "github" | "linkedin" | "twitter" | "mail" | "globe";
 }
 
 export interface EducationEntry {
