@@ -2,6 +2,7 @@
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/fraunces";
 
 @theme {
   --color-bg: #05070d;
@@ -13,12 +14,38 @@
   --color-ink: #f1f5f9;
   --color-mute: #94a3b8;
   --color-line: #263348;
+  /* Semantic tokens: new persona-aware code should prefer these over neon/cyan/violet. */
+  --color-accent: #39ff88;
+  --color-accent-2: #00d9ff;
+  --color-warn: #f5a524;
   --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --radius-card: 18px;
   --animate-marquee: marquee 48s linear infinite;
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ───────── Persona palettes ─────────
+   Components read the same token names everywhere; each persona redefines them.
+   Legacy names (neon / cyan / violet) are remapped so shared pieces re-skin automatically. */
+[data-persona="security"] {
+  --color-bg: #060b18; --color-bg2: #0a1224; --color-surface: #0f1a2e; --color-line: #213049;
+  --color-neon: #39ff88; --color-cyan: #00d9ff; --color-violet: #9b5cff;
+  --color-accent: #10e28a; --color-accent-2: #00d9ff; --color-warn: #f5a524;
+}
+[data-persona="developer"] {
+  --color-bg: #0c0e13; --color-bg2: #12151c; --color-surface: #1a1e28; --color-line: #2a3040;
+  --color-ink: #e6eaf2; --color-mute: #8b95a7;
+  --color-neon: #5b8bff; --color-cyan: #22d3ee; --color-violet: #8b5cf6;
+  --color-accent: #5b8bff; --color-accent-2: #22d3ee; --color-warn: #f5a524;
+}
+[data-persona="opensource"] {
+  --color-bg: #050b1a; --color-bg2: #081a22; --color-surface: #0b2630; --color-line: #1d3a45;
+  --color-ink: #e8f6f5; --color-mute: #8fb0b5;
+  --color-neon: #2de2e6; --color-cyan: #19c3b1; --color-violet: #8e5bff;
+  --color-accent: #2de2e6; --color-accent-2: #8e5bff; --color-warn: #ff9a3c;
 }
 
 @property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
@@ -147,5 +174,73 @@ body {
 /* Packet travelling along a connector (architecture diagram). */
 @keyframes travel-x { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 6px); opacity: 0; } }
 @keyframes travel-y { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 6px); opacity: 0; } }
-.pkt { position: absolute; width: 6px; height: 6px; border-radius: 999px; background: var(--color-neon); box-shadow: 0 0 10px 2px rgb(57 255 136 / .7); animation: travel-y 2.2s linear infinite; left: -2.5px; }
+.pkt { position: absolute; width: 6px; height: 6px; border-radius: 999px; background: var(--color-neon); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--color-neon) 70%, transparent); animation: travel-y 2.2s linear infinite; left: -2.5px; }
 @media (min-width: 1024px) { .pkt { animation-name: travel-x; left: auto; top: -2.5px; } }
+
+/* ───────── Developer persona ─────────
+   Graphite surfaces, hairline borders, blue/cyan light. Scoped so Security and Open Source are untouched. */
+[data-persona="developer"] ::selection { background: rgb(91 139 255 / 0.35); }
+[data-persona="developer"] .glass {
+  background: linear-gradient(160deg, rgb(26 30 40 / 0.82), rgb(18 21 28 / 0.72));
+  border-color: rgb(42 48 64 / 0.9);
+  box-shadow: 0 20px 50px -28px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.035);
+}
+[data-persona="developer"] .glass-hover:hover { border-color: rgb(91 139 255 / 0.55); box-shadow: 0 20px 50px -24px rgb(91 139 255 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.05); }
+[data-persona="developer"] .holo::before { background: conic-gradient(from var(--a), rgb(91 139 255 / .75), rgb(34 211 238 / .08) 25%, rgb(139 92 246 / .5) 52%, rgb(34 211 238 / .08) 78%, rgb(91 139 255 / .75)); }
+[data-persona="developer"] .hud > .hud-c { border-color: rgb(91 139 255 / .8); }
+[data-persona="developer"] .aurora.cyan::before { background: radial-gradient(circle, rgb(91 139 255 / .14), transparent 65%); }
+[data-persona="developer"] .aurora.cyan::after { background: radial-gradient(circle, rgb(34 211 238 / .09), transparent 65%); }
+
+/* Blueprint grid that draws itself in, with major lines every 4th cell. */
+.dev-blueprint {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgb(91 139 255 / .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(91 139 255 / .10) 1px, transparent 1px),
+    linear-gradient(rgb(91 139 255 / .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(91 139 255 / .05) 1px, transparent 1px);
+  background-size: 192px 192px, 192px 192px, 48px 48px, 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 55% 40%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 55% 40%, #000 25%, transparent 78%);
+  animation: dev-draw 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes dev-draw { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.dev-glow { position: absolute; pointer-events: none; border-radius: 999px; filter: blur(80px); }
+.dev-caret { display: inline-block; width: .55ch; height: 1.1em; vertical-align: text-bottom; background: var(--color-cyan); animation: blink 1s steps(1) infinite; }
+@keyframes dev-float { 0%,100% { transform: translate3d(calc(var(--px, 0) * var(--dx, 8px)), calc(var(--py, 0) * var(--dy, 8px)), 0); } 50% { transform: translate3d(calc(var(--px, 0) * var(--dx, 8px)), calc(var(--py, 0) * var(--dy, 8px) - 5px), 0); } }
+.dev-chip { animation: dev-float 6s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+@media (prefers-reduced-motion: reduce) { .dev-blueprint { animation: none; } .dev-chip { animation: none; } }
+
+/* ───────── Security persona ───────── */
+.sec-sweep { animation: sweep 7s linear infinite; }
+.sec-blip { animation: pulse-dot 3s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+.sec-rule { background: linear-gradient(to right, color-mix(in srgb, var(--color-neon) 55%, transparent), transparent); height: 1px; }
+@media (prefers-reduced-motion: reduce) { .sec-sweep, .sec-blip { animation: none; } }
+
+
+/* ───────── Open Source persona: the enchanted digital forest (in-house artwork, no third-party assets) ───────── */
+[data-persona="opensource"] .font-display { font-family: var(--font-serif); font-variation-settings: "SOFT" 60, "opsz" 72; letter-spacing: -0.01em; }
+[data-persona="opensource"] ::selection { background: rgb(45 226 230 / 0.3); }
+.forest-art { background: linear-gradient(180deg, #030816 0%, #06122a 38%, #0a2a35 56%, #05100f 100%); }
+.forest-art .fl { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.forest-art .fl-sky { background: radial-gradient(120% 60% at 74% 24%, rgb(45 226 230 / 0.16), transparent 62%), radial-gradient(80% 50% at 20% 30%, rgb(142 91 255 / 0.12), transparent 70%); }
+.fl-vignette { background: radial-gradient(130% 95% at 50% 55%, transparent 52%, rgb(3 8 22 / 0.78) 100%), linear-gradient(0deg, rgb(3 8 22 / 0.9), transparent 22%); pointer-events: none; }
+.fl-fog { pointer-events: none; background: linear-gradient(180deg, transparent 0%, rgb(45 226 230 / 0.10) 38%, rgb(25 195 177 / 0.07) 58%, transparent 100%); filter: blur(10px); height: 46%; top: 30%; animation: fog-drift 46s ease-in-out infinite alternate; }
+.fl-fog.fog-b { top: 36%; animation-duration: 62s; animation-direction: alternate-reverse; opacity: 0.8; }
+.fl-fog.fog-c { top: 52%; height: 40%; animation-duration: 78s; opacity: 0.7; }
+.forest-art .flow { stroke-dasharray: 22 48; animation: river-flow 6s linear infinite; }
+@keyframes river-flow { to { stroke-dashoffset: -280; } }
+@keyframes fog-drift { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(3%, 0, 0); } }
+[data-forest-stage] .fl:not(.fl-fog):not(.fl-sky) { transition: transform 0.2s linear; }
+[data-forest-stage] .fl[data-depth="0"] { transform: translate3d(calc(var(--px, 0) * -3px), calc(var(--py, 0) * -2px + var(--sy, 0) * 8px), 0) scale(1.03); }
+[data-forest-stage] .fl[data-depth="1"] { transform: translate3d(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -3px + var(--sy, 0) * 14px), 0) scale(1.03); }
+[data-forest-stage] .fl[data-depth="2"] { transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -4px + var(--sy, 0) * 22px), 0) scale(1.04); }
+[data-forest-stage] .fl[data-depth="3"] { transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -5px + var(--sy, 0) * 30px), 0) scale(1.04); }
+[data-forest-stage] .fl[data-depth="4"] { transform: translate3d(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -6px + var(--sy, 0) * 40px), 0) scale(1.05); }
+[data-forest-stage] .fl[data-depth="5"] { transform: translate3d(calc(var(--px, 0) * -42px), calc(var(--py, 0) * -8px + var(--sy, 0) * 56px), 0) scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .forest-art .flow, .fl-fog { animation: none !important; }
+  [data-forest-stage] .fl { transform: none !important; transition: none !important; }
+}
+.leaf-panel { background: linear-gradient(135deg, rgb(11 38 48 / 0.72), rgb(5 11 26 / 0.82)); border: 1px solid rgb(45 226 230 / 0.16); border-radius: 22px; backdrop-filter: blur(10px); }
+.leaf-panel:hover { border-color: rgb(45 226 230 / 0.38); }
