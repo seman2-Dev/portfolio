@@ -171,12 +171,12 @@ const arch = [
   { icon: Database, label: "Database", sub: "Parameterised queries", c: "text-violet" },
 ];
 
-export function DeveloperWorkspace() {
+export function DeveloperWorkspace({ id = "developer", index = "05" }: { id?: string; index?: string } = {}) {
   return (
-    <section id="developer" aria-labelledby="dev-title" className="section-pad relative">
+    <section id={id} aria-labelledby="dev-title" className="section-pad relative">
       <SectionBackdrop tone="cyan" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading id="dev-title" index="05" eyebrow="Developer workspace" title="How I Build" intro="The workflow and the kind of code I'm practising: validate at the boundary, query safely, and ship small reviewed changes." />
+        <SectionHeading id="dev-title" index={index} eyebrow="Developer workspace" title="How I Build" intro="The workflow and the kind of code I'm practising: validate at the boundary, query safely, and ship small reviewed changes." />
         <Reveal><Ide /></Reveal>
 
         <div className="mt-16 grid gap-14 lg:grid-cols-2">
