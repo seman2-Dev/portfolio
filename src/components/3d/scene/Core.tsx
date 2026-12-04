@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Billboard } from "@react-three/drei";
 import * as THREE from "three";
-import { profile } from "@/data/profile";
 import { C, U, getGlowTexture, type SceneProps } from "./shared";
 import { holoFrag, holoVert } from "./shaders";
 
@@ -44,41 +43,6 @@ function HoloMaterial({ a, b, grid, base, fres, scale }: { a: THREE.Color; b: TH
   );
 }
 
-/** Loads profile.photo for the shield's centre. No Suspense — pops in when ready; null when missing/failed. */
-function usePortraitTexture() {
-  const url = profile.photo;
-  const [tex, setTex] = useState<THREE.Texture | null>(null);
-  useEffect(() => {
-    if (!url) return;
-    let alive = true;
-    new THREE.TextureLoader().load(
-      url,
-      (t) => {
-        if (!alive) { t.dispose(); return; }
-        const img = t.image as HTMLImageElement;
-        const iw = img.naturalWidth || img.width;
-        const ih = img.naturalHeight || img.height;
-        // Circle maps the whole texture onto a square — crop so the face isn't stretched or beheaded.
-        if (iw && ih && ih > iw) {
-          const s = iw / ih;
-          t.repeat.set(1, s);
-          t.offset.set(0, 1 - s); // top-aligned: heads sit near the top of portrait shots
-        } else if (iw > ih) {
-          const s = ih / iw;
-          t.repeat.set(s, 1);
-          t.offset.set((1 - s) / 2, 0);
-        }
-        t.colorSpace = THREE.SRGBColorSpace;
-        setTex(t);
-      },
-      undefined,
-      () => {},
-    );
-    return () => { alive = false; };
-  }, [url]);
-  return tex;
-}
-
 export function Shield({ animate }: SceneProps) {
   const geo = useShieldGeometry();
   const edges = useMemo(() => new THREE.EdgesGeometry(geo, 28), [geo]);
@@ -117,7 +81,6 @@ export function Core({ animate, mobile }: SceneProps) {
   const core = useRef<THREE.Group>(null);
   const lattice = useRef<THREE.Group>(null);
   const halo = getGlowTexture();
-  const portrait = usePortraitTexture();
   const ico = useMemo(() => new THREE.IcosahedronGeometry(0.98, 1), []);
   const latticeEdges = useMemo(() => new THREE.EdgesGeometry(ico), [ico]);
   const latticePts = useMemo(() => {
@@ -148,34 +111,17 @@ export function Core({ animate, mobile }: SceneProps) {
 
   return (
     <group>
-      {/* centre of the shield: the portrait, always facing the camera; holographic core when no photo */}
-      {portrait ? (
-        <Billboard position={[0, 0, 0.14]}>
-          <mesh>
-            <circleGeometry args={[0.64, 48]} />
-            <meshBasicMaterial map={portrait} toneMapped={false} />
-          </mesh>
-          <mesh>
-            <ringGeometry args={[0.64, 0.672, 64]} />
-            <meshBasicMaterial color="#39ff88" transparent opacity={0.9} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
-          </mesh>
-          <mesh>
-            <ringGeometry args={[0.7, 0.712, 64]} />
-            <meshBasicMaterial color="#00d9ff" transparent opacity={0.45} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
-          </mesh>
-        </Billboard>
-      ) : (
-        <group ref={core}>
-          <mesh>
-            <icosahedronGeometry args={[0.52, mobile ? 2 : 3]} />
-            <HoloMaterial a={C.cyan} b={C.green} grid={0} base={0.12} fres={1.8} scale={1.8} />
-          </mesh>
-          <mesh scale={0.42}>
-            <icosahedronGeometry args={[0.52, 1]} />
-            <meshBasicMaterial color="#7fffe0" transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
-          </mesh>
-        </group>
-      )}
+      {/* inner core */}
+      <group ref={core}>
+        <mesh>
+          <icosahedronGeometry args={[0.52, mobile ? 2 : 3]} />
+          <HoloMaterial a={C.cyan} b={C.green} grid={0} base={0.12} fres={1.8} scale={1.8} />
+        </mesh>
+        <mesh scale={0.42}>
+          <icosahedronGeometry args={[0.52, 1]} />
+          <meshBasicMaterial color="#7fffe0" transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
+        </mesh>
+      </group>
       {/* data lattice orbiting the core */}
       <group ref={lattice}>
         <lineSegments geometry={latticeEdges}>
