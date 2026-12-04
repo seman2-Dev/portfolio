@@ -13,7 +13,7 @@ export const profile: Profile = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   // ── Identity ───────────────────────────────────────────────
-  name: "Md.Semanto Bolbol", // ← replace with your real name
+  name: "Md. Semanto Bolbol", // ← replace with your real name
   roleLine: "Full-Stack Developer & Cybersecurity Enthusiast",
   heroTagline: "Building Digital Experiences. Exploring the Frontiers of Security.",
   secondaryTagline: "Code Beyond Limits. Think Beyond Boundaries. Secure the Future.",
@@ -24,9 +24,9 @@ export const profile: Profile = {
   focus: "Full-Stack · Security",
 
   // ── Optional details (hidden when empty) ──────────────────
-  photo: "images/profile.jpeg", // e.g. "/images/profile.jpg" (file in /public/images)
+  photo: undefined, // e.g. "/images/profile.jpg" (file in /public/images)
   cvUrl: undefined, // e.g. "/cv.pdf" (file in /public) — shows the Download CV button
-  email: "semantobolbol2006@gmail.com", // Replace with an address when you want to show the email channel
+  email: "seman2.1206@proton.me", // e.g. "name@domain.com" — shows the email channel + mailto link
   location: "Rajshahi, Bangladesh", // e.g. "Dhaka, Bangladesh"
 
   // ── About ─────────────────────────────────────────────────
@@ -43,7 +43,7 @@ export const profile: Profile = {
     {
       program: "Computer Science & Technology",
       institution: "Rajshahi Govt. Polytechnic Institute", // e.g. "University name"
-      period: "2023 – 2027", // e.g. "2023 – 2027"
+      period: "23-27", // e.g. "2023 – 2027"
     },
   ],
   identities: [
@@ -71,6 +71,6 @@ export const profile: Profile = {
   socials: [
     { label: "GitHub", href: "https://github.com/seman2-Dev", icon: "github" }, // e.g. "https://github.com/username"
     { label: "LinkedIn", href: "https://www.linkedin.com/in/md-semanto-bolbol", icon: "linkedin" },
-    { label: "Discord", href: "https://discord.com/seman2_bol", icon: "discord" },
+    { label: "Discord", href: "https://discord.com/users/1532663992601018547", icon: "globe" },
   ],
 };
