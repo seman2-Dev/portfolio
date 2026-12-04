@@ -1,16 +1,17 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navItems } from "@/data/navigation";
 import { profile } from "@/data/profile";
+import type { PersonaConfig } from "@/personas/types";
+import { PersonaSwitcher } from "@/components/persona/PersonaSwitcher";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
-const ids = navItems.map((n) => n.id);
-
-export function Navbar() {
+export function Navbar({ persona }: { persona: PersonaConfig }) {
+  const navItems = persona.nav;
+  const ids = useMemo(() => navItems.map((n) => n.id), [navItems]);
   const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -31,22 +32,22 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className={cn("fixed inset-x-0 top-0 z-50", open && "flex h-svh flex-col")}>
       {/* Always-on blur layer keeps the bar readable over the 3D hero and every section. */}
       <div
         aria-hidden
         className={cn(
           "absolute inset-0 -z-10 transition-all duration-500",
-          scrolled || open ? "border-b border-line/60 bg-bg/75 backdrop-blur-xl backdrop-saturate-150" : "bg-gradient-to-b from-bg/70 to-transparent backdrop-blur-[6px]",
+          open ? "border-b border-line/60 bg-bg/95 backdrop-blur-xl" : scrolled ? "border-b border-line/60 bg-bg/75 backdrop-blur-xl backdrop-saturate-150" : "bg-gradient-to-b from-bg/70 to-transparent backdrop-blur-[6px]",
         )}
       />
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <nav aria-label="Primary" className="mx-auto flex w-full max-w-7xl shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-2 sm:px-8 lg:h-16 lg:flex-nowrap lg:py-0">
         <a href="#home" className="group flex items-center gap-3 font-display text-lg font-bold tracking-[0.12em]" aria-label={`${profile.siteName} — home`}>
           <Logo className="h-8 w-8 transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-110" />
           <span>{profile.siteName}</span>
         </a>
 
-        <ul className="hidden items-center gap-0.5 rounded-full border border-line/60 bg-bg/40 p-1 backdrop-blur-md lg:flex">
+        <ul className="hidden items-center gap-0.5 rounded-full border border-line/60 bg-bg/40 p-1 backdrop-blur-md xl:flex">
           {navItems.map((n, i) => {
             const on = active === n.id;
             return (
@@ -54,7 +55,7 @@ export function Navbar() {
                 <a
                   href={`#${n.id}`}
                   aria-current={on ? "page" : undefined}
-                  className={cn("group relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition-colors", on ? "text-neon" : "text-mute hover:text-ink")}
+                  className={cn("group relative flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors 2xl:px-4", on ? "text-neon" : "text-mute hover:text-ink")}
                 >
                   {on && (
                     <motion.span
@@ -63,18 +64,20 @@ export function Navbar() {
                       className="absolute inset-0 -z-10 rounded-full border border-neon/30 bg-neon/10 shadow-[0_0_24px_-6px_rgb(57_255_136/0.55)]"
                     />
                   )}
-                  <span className={cn("font-mono text-[9px] transition-opacity", on ? "opacity-70" : "opacity-0 group-hover:opacity-50")}>{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden className={cn("absolute left-1.5 top-0.5 font-mono text-[8px] transition-opacity", on ? "opacity-70" : "opacity-0 group-hover:opacity-50")}>{String(i + 1).padStart(2, "0")}</span>
                   {n.label}
-                  <span aria-hidden className={cn("absolute inset-x-4 -bottom-px h-px origin-left scale-x-0 bg-cyan transition-transform duration-300 group-hover:scale-x-100", on && "hidden")} />
+                  <span aria-hidden className={cn("absolute inset-x-3 -bottom-px h-px origin-left scale-x-0 bg-cyan transition-transform duration-300 group-hover:scale-x-100", on && "hidden")} />
                 </a>
               </li>
             );
           })}
         </ul>
 
+        <PersonaSwitcher active={persona.id} className="order-last w-full lg:order-none lg:w-auto lg:shrink-0" />
+
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line/80 bg-bg/50 text-ink backdrop-blur lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line/80 bg-bg/50 text-ink backdrop-blur xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -91,7 +94,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-bg/95 backdrop-blur-xl lg:hidden"
+            className="min-h-0 flex-1 overflow-y-auto xl:hidden"
           >
             <ul className="mx-auto flex max-w-7xl flex-col px-5 py-6 sm:px-8">
               {navItems.map((n, i) => (
