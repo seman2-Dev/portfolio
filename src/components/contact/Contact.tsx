@@ -35,14 +35,14 @@ function Tracker({ s }: { s: St[] }) {
     <ol aria-label="Message pipeline" className="mb-8 flex items-center">
       {STAGES.map((name, i) => (
         <li key={name} className="flex flex-1 items-center last:flex-none">
-          <span className="flex items-center gap-2.5">
+          <span className="flex items-center gap-2 sm:gap-2.5">
             <span className={cn("relative grid h-8 w-8 place-items-center rounded-full border-2 font-mono text-xs transition-all duration-300", dot[s[i]])}>
               {s[i] === "done" ? <Check className="h-4 w-4" aria-hidden /> : s[i] === "fail" ? <X className="h-4 w-4" aria-hidden /> : i + 1}
               {s[i] === "active" && <span aria-hidden className="absolute inset-0 rounded-full border border-cyan" style={{ animation: "ping-ring 1.8s ease-out infinite" }} />}
             </span>
-            <span className={cn("font-mono text-[11px] uppercase tracking-widest", s[i] === "todo" ? "text-mute" : "text-ink")}>{name}</span>
+            <span className={cn("sr-only min-[400px]:not-sr-only font-mono text-[10px] uppercase tracking-wider sm:text-[11px] sm:tracking-widest", s[i] === "todo" ? "text-mute" : "text-ink")}>{name}</span>
           </span>
-          {i < STAGES.length - 1 && <span aria-hidden className={cn("mx-3 h-px flex-1 transition-colors duration-500", s[i] === "done" ? "bg-neon/70" : "bg-line")} />}
+          {i < STAGES.length - 1 && <span aria-hidden className={cn("mx-2 h-px flex-1 transition-colors sm:mx-3 duration-500", s[i] === "done" ? "bg-neon/70" : "bg-line")} />}
         </li>
       ))}
     </ol>
@@ -50,16 +50,16 @@ function Tracker({ s }: { s: St[] }) {
 }
 
 function NetworkArt() {
-  const sat: [number, number, string][] = [[30, 34, "#39ff88"], [172, 28, "#00d9ff"], [186, 104, "#9b5cff"], [36, 110, "#00d9ff"], [108, 142, "#39ff88"]];
+  const sat: [number, number, string][] = [[30, 34, "var(--color-neon)"], [172, 28, "var(--color-cyan)"], [186, 104, "var(--color-violet)"], [36, 110, "var(--color-cyan)"], [108, 142, "var(--color-neon)"]];
   return (
     <svg aria-hidden viewBox="0 0 216 160" className="h-auto w-full max-w-sm">
-      <defs><radialGradient id="ct-glow"><stop offset="0" stopColor="#00d9ff" stopOpacity=".5" /><stop offset="1" stopColor="#00d9ff" stopOpacity="0" /></radialGradient></defs>
+      <defs><radialGradient id="ct-glow"><stop offset="0" stopColor="var(--color-cyan)" stopOpacity=".5" /><stop offset="1" stopColor="var(--color-cyan)" stopOpacity="0" /></radialGradient></defs>
       <circle cx="108" cy="80" r="56" fill="url(#ct-glow)" />
       {sat.map(([x, y, c], i) => <line key={i} x1="108" y1="80" x2={x} y2={y} stroke={c} strokeOpacity=".55" className="flow" style={{ animationDelay: `${i * 0.3}s` }} />)}
-      <circle cx="108" cy="80" r="22" fill="none" stroke="#00d9ff" strokeOpacity=".35" style={{ animation: "ping-ring 3s ease-out infinite", transformOrigin: "108px 80px" }} />
-      <circle cx="108" cy="80" r="9" fill="#05070d" stroke="#39ff88" strokeWidth="2" />
-      <circle cx="108" cy="80" r="3.5" fill="#39ff88" className="pulse-dot" />
-      {sat.map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="5" fill="#0a1020" stroke={c} strokeWidth="1.5" />)}
+      <circle cx="108" cy="80" r="22" fill="none" stroke="var(--color-cyan)" strokeOpacity=".35" style={{ animation: "ping-ring 3s ease-out infinite", transformOrigin: "108px 80px" }} />
+      <circle cx="108" cy="80" r="9" fill="var(--color-bg)" stroke="var(--color-neon)" strokeWidth="2" />
+      <circle cx="108" cy="80" r="3.5" fill="var(--color-neon)" className="pulse-dot" />
+      {sat.map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="5" fill="var(--color-bg2)" stroke={c} strokeWidth="1.5" />)}
     </svg>
   );
 }
@@ -80,7 +80,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
   );
 }
 
-export function Contact() {
+export function Contact({ eyebrow = "Establish connection", title = "Let's Connect", intro = profile.secondaryTagline, index }: { eyebrow?: string; title?: string; intro?: string; /** Section number shown in the heading, e.g. from sectionNumber(). */ index?: string } = {}) {
   const [v, setV] = useState<ContactInput>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -121,9 +121,9 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="section-pad relative overflow-hidden">
       <SectionBackdrop tone="cyan" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading id="contact-title" index="07" eyebrow="Establish connection" title="Let's Connect" intro={profile.secondaryTagline} />
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+        <SectionHeading id="contact-title" index={index} eyebrow={eyebrow} title={title} intro={intro} />
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <Reveal className="min-w-0 lg:col-span-5">
             <div className="flex justify-center lg:justify-start"><NetworkArt /></div>
             <h3 className="mono-label mt-6 !text-cyan">{"// Channels"}</h3>
             {hasChannels ? (
@@ -144,7 +144,7 @@ export function Contact() {
             )}
           </Reveal>
 
-          <Reveal className="lg:col-span-7" delay={0.1}>
+          <Reveal className="min-w-0 lg:col-span-7" delay={0.1}>
             <div className="hud relative">
               <HudCorners />
               <div className="glass holo p-6 sm:p-8">
