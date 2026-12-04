@@ -1,0 +1,5 @@
+{
+  "ids": ["developer", "security", "opensource"],
+  "default": "developer",
+  "cookie": "nexora-persona"
+}
