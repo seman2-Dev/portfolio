@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import { PersonaTransitionProvider } from "@/components/persona/PersonaTransition";
 
 const title = `${profile.siteName} — ${profile.roleLine}`;
 
@@ -25,7 +26,9 @@ export const viewport: Viewport = { themeColor: "#05070d", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <PersonaTransitionProvider>{children}</PersonaTransitionProvider>
+      </body>
     </html>
   );
 }
