@@ -1,25 +1,22 @@
 "use client";
 import { useEffect } from "react";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 
-/** Lenis smooth scroll wired into GSAP ScrollTrigger. Disabled with reduced motion. */
+/**
+ * Lenis smooth scroll, driven by its own rAF loop (it no longer needs GSAP/ScrollTrigger, which nothing else used).
+ * Loaded on demand after hydration so it stays off the critical path. Disabled with reduced motion.
+ */
 export function SmoothScroll() {
   const reduce = usePrefersReducedMotion();
   useEffect(() => {
     if (reduce) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ duration: 1.1, anchors: { offset: -72 } });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
+    let cancelled = false, destroy: (() => void) | undefined;
+    import("lenis").then(({ default: Lenis }) => {
+      if (cancelled) return;
+      const lenis = new Lenis({ duration: 1.1, anchors: { offset: -72 }, autoRaf: true });
+      destroy = () => lenis.destroy();
+    });
+    return () => { cancelled = true; destroy?.(); };
   }, [reduce]);
   return null;
 }
