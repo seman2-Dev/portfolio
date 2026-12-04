@@ -1,3 +1,4 @@
+/** Brand mark: keep in sync with `src/app/icon.svg`. */
 export function Logo({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden fill="none">
