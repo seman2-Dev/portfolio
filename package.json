@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "make:cv": "node --experimental-strip-types --no-warnings scripts/make-cv.mjs",
     "test:e2e": "node scripts/e2e.mjs",
     "test:e2e:ui": "playwright test --project=desktop --project=tablet --project=mobile",
     "test:e2e:webgl": "playwright test --project=desktop-webgl --project=tablet-webgl --project=mobile-webgl --workers=1",

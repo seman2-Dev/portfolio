@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, Waves } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Waves } from "lucide-react";
 import { profile } from "@/data/profile";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { ForestArt } from "./forest/ForestArt";
@@ -41,6 +41,11 @@ export function OpenSourceHero({ githubUrl }: { githubUrl?: string }) {
             {githubUrl && (
               <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-bg/40 px-7 py-3 text-sm font-semibold text-ink backdrop-blur transition hover:border-ink/50">
                 <GithubIcon className="h-4 w-4" /> GitHub<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            {profile.cvUrl && (
+              <a href={profile.cvUrl} download className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-bg/40 px-7 py-3 text-sm font-semibold text-ink backdrop-blur transition hover:border-ink/50">
+                <Download className="h-4 w-4" aria-hidden /> Download CV
               </a>
             )}
           </div>

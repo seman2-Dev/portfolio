@@ -25,7 +25,9 @@ export const profile: Profile = {
 
   // ── Optional details (hidden when empty) ──────────────────
   photo: undefined, // e.g. "/images/profile.jpg" (file in /public/images)
-  cvUrl: undefined, // e.g. "/cv.pdf" (file in /public) — shows the Download CV button
+  // "Download CV" button shown in every persona hero. Point at any real file in /public, or use `npm run make:cv`
+  // to regenerate public/cv.pdf from this file + src/data/{skills,journey,projects}.ts (nothing invented). `undefined` hides it.
+  cvUrl: "/cv.pdf",
   email: "seman2.1206@proton.me", // e.g. "name@domain.com" — shows the email channel + mailto link
   location: "Rajshahi, Bangladesh", // e.g. "Dhaka, Bangladesh"
 

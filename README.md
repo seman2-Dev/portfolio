@@ -18,6 +18,8 @@ npm run build && npm start   # production
 ```
 Checks: `npm run typecheck`, `npm run lint`, `npm test` (unit + verifier mock tests), and, after a build, `npm run test:e2e` (Playwright, Chromium; needs `npx playwright install chromium` once).
 
+**CV download:** `src/data/profile.ts` `cvUrl` (default `/cv.pdf`) shows a **Download CV** button in every persona hero; `undefined` hides it. `public/cv.pdf` is generated from your real `src/data` (nothing invented) by `npm run make:cv` (Playwright Chromium; re-run after editing content), or point `cvUrl` at any real file in `public/`.
+
 ## Put your real information in (nothing is invented)
 Until you do, the site shows "Your Name" and honest empty states.
 
