@@ -1,59 +1,52 @@
-# NEXORA — Cybersecurity × Full-Stack Portfolio
+# NEXORA: one portfolio, three personas
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · React Three Fiber · GSAP · Framer Motion · Lenis
+A Next.js 16 (App Router) portfolio with three complete experiences at `/developer`, `/security` and `/opensource`, switchable without a page reload. `/` opens the persona you used last (a first-party cookie, no personal data), otherwise Developer.
 
-## Install & run
+| Persona | Direction | Hero |
+|---|---|---|
+| **Developer** | digital engineering workspace | editor/terminal stage, no WebGL |
+| **Security** | cybersecurity operations centre, educational and simulated | shield/radar (lazy WebGL with a static radar fallback) |
+| **Open Source** | enchanted digital forest | original layered SVG forest (no third-party assets) |
+
+Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Three.js/R3F (Security hero only), Framer Motion, Lenis. Requires **Node 20+** (developed and tested on Node 22).
+
+## Run
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
-npm run typecheck && npm run lint
+npm ci
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
 ```
-Requires Node 20+ (developed on Node 22).
+Checks: `npm run typecheck`, `npm run lint`, `npm test` (unit + verifier mock tests), and, after a build, `npm run test:e2e` (Playwright, Chromium; needs `npx playwright install chromium` once).
 
-## Configure your content (no component edits needed)
-| File | What it controls |
+## Put your real information in (nothing is invented)
+Until you do, the site shows "Your Name" and honest empty states.
+
+| File | Controls |
 |---|---|
-| `src/data/profile.ts` | Name, tagline, bio, education, email, photo, CV path, social links |
-| `src/data/skills.ts` | Skills + optional honest status (`learning` / `practicing` / `planned`) |
-| `src/data/projects.ts` | Projects (categories, stack, features, `liveUrl`, `repoUrl`) |
-| `src/data/journey.ts` | Roadmap steps + status (`completed` / `learning` / `planned`) |
-| `src/data/lab.ts` | Security learning tracks and lab entries |
+| `src/data/profile.ts` | name, taglines, bio, email, CV path, social links (**set the GitHub link to switch on real GitHub data**) |
+| `src/data/skills.ts`, `projects.ts`, `journey.ts`, `lab.ts` | skills (honest status only), projects (`repoUrl` makes a project appear under Open Source), roadmap, security tracks/labs |
+| `src/personas/<id>/config.ts` | each persona's nav, title and colours |
 
-Everything marked `[PLACEHOLDER]` / `[YOUR NAME]` is not real information. Replace it.
-- **Photo**: put the file in `public/images/` and set `profile.photo`.
-- **CV**: put the PDF in `public/` and set `profile.cvUrl` (the button shows "(not set)" until then).
-- **Site URL**: copy `.env.example` → `.env.local` and set `NEXT_PUBLIC_SITE_URL` (used by sitemap, robots, Open Graph).
+Copy `.env.example` to `.env.local`:
+- `NEXT_PUBLIC_SITE_URL` for sitemap/robots/Open Graph.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` to enable the contact form. Without them the API returns an honest **501**.
+- `GITHUB_TOKEN` (optional, server-only, read-only public data) to enable the contribution calendar. Without it the calendar shows a labelled empty state; repositories still load from the public API.
 
-## Contact form setup
-The form validates on client and server. The API route (`src/app/api/contact/route.ts`) returns an honest
-**501 "not configured"** until you set these in `.env.local` (or your host's env settings):
+## Honesty rules enforced in the product
+Simulated panels are labelled as simulated; no certifications, experience, proficiency percentages, achievements or community involvement are invented; every data-backed section has a labelled empty/error state; the Security persona makes no network requests from its demos.
+
+## Layout
 ```
-RESEND_API_KEY=...        # https://resend.com
-CONTACT_TO_EMAIL=you@yourdomain.com
-CONTACT_FROM_EMAIL="Portfolio <noreply@your-verified-domain>"
+src/app                 root layout, [persona] routes, sitemap, robots, api/contact
+src/personas            registry + one folder per persona (config, view, hero, sections)
+src/components          shared UI, navigation, switcher + transitions, contact, 3D (Security)
+src/lib                 github (server-side), validation, terminal engine
+tests/unit, tests/e2e   node:test and Playwright (3 viewports, WebGL on/off)
+scripts/forest          optional asset tooling + the official-source verifier (see docs)
+docs                    PERFORMANCE, SECURITY-AUDIT, FOREST-PRODUCTION, FOREST-VERIFIER, ASSET-LICENSES, ...
 ```
-Includes a honeypot field and a per-instance rate limit (use a shared store such as Redis if you scale to multiple instances).
-Alternatively swap the `fetch` call for any provider (SES, Postmark, Formspree).
+A fourth persona: add its id to `src/personas/ids.json`, create its config and view, and add one line each in `registry.ts` and `views.tsx`.
 
-## Honesty notes
-- The security dashboard, vulnerability scan, event feed and terminal use **mock data** and are labelled as simulated.
-- The code editor is display-only and does not execute code.
-- No proficiency percentages, certifications, awards or experience are invented.
-
-## Architecture
-```
-src/app            layout, page, sitemap, robots, icon, api/contact
-src/components     navigation · hero · 3d · about · skills · projects · cybersecurity · terminal
-                   developer · journey · contact · animations · ui
-src/data           editable content config
-src/hooks          useReducedMotion, useMediaQuery, useActiveSection
-src/lib            terminal engine, tokenizer, validation
-```
-3D: `HeroBackground` (client) lazy-loads `HeroScene` via `next/dynamic` on idle, only if WebGL exists and
-motion isn't reduced; pauses rendering when off-screen; fewer particles/trees and lower DPR on mobile.
-Static CSS backdrop is the fallback.
-
-## Remaining / your tasks
-Add real content, photo, CV, projects and links; configure the contact backend; add an Open Graph image
-(`src/app/opengraph-image.png`); run Lighthouse on your deployed URL.
+## Status and honest limits
+See `docs/PERFORMANCE.md` (no real-device or Lighthouse numbers exist yet; the ~170 KB JS target is **not** met, it is 226 KB gzip), `docs/SECURITY-AUDIT.md` (CSP is report-only; no external pen-test), `docs/FOREST-PRODUCTION.md` (forest is illustration, not a photoreal scene). The optional Poly Haven asset pipeline has never been verified against the live API and no asset is licence-cleared; the shipped site uses none.
+Before launch: add real content, run Lighthouse and a real-device pass, add an Open Graph image (`src/app/opengraph-image.png`), and configure the contact backend.
