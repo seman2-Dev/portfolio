@@ -6,22 +6,20 @@ import type { Project } from "@/types";
  */
 export const projects: Project[] = [
   {
-    slug: "dev-stack",
-    title: "Dev Stack",
-    summary: "An interactive builder for comparing frontend, backend, database and tooling options.",
+    slug: "native-nature",
+    title: "NativeNature",
+    summary: "Explore native flowers, country profiles and endangered species around the world.",
     description:
-      "Explore technologies by category, compare them side by side, and assemble a development stack for a project. Built as a responsive React app with Tailwind CSS and DaisyUI.",
+      "A nature discovery site featuring country and category browsing, endangered species, an interactive map, stories and natural wonders.",
     category: "Frontend",
     preview: "portfolio",
-    stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "DaisyUI"],
+    stack: [],
     features: [
-      "Browse frontend, backend, database and tooling options",
-      "Compare technologies side by side",
-      "Build a live stack summary",
-      "Responsive layout",
+      "Browse native flowers by country and category",
+      "Explore endangered species and natural wonders",
+      "Discover nature stories and map locations",
     ],
-    image: "/dev-stack.png",
-    liveUrl: "https://dev-stack2.netlify.app/",
+    image: "/native-nature.png",
   },
   {
     slug: "egg-sell",

@@ -67,7 +67,7 @@ export const devSkillLayers = ["Frontend", "Backend", "Tools"] as const;
 export const devSkills: Skill[] = skills.filter((s) => (devSkillLayers as readonly string[]).includes(s.category));
 
 /** Project order for this persona; the entries themselves come from src/data/projects.ts. */
-const projectOrder = ["dev-stack", "egg-sell", "hostel-management", "fixmate", "studiospace", "gitfolio-md"];
+const projectOrder = ["native-nature", "egg-sell", "hostel-management", "fixmate", "studiospace", "gitfolio-md"];
 export const devProjects: Project[] = projects
   .filter((p) => !p.showIn || p.showIn.includes("developer"))
   .sort((a, b) => projectOrder.indexOf(a.slug) - projectOrder.indexOf(b.slug));
